@@ -6,6 +6,7 @@ public class Employee {
     private String department;
     private double payRate;
     private double hoursWorked;
+    private int punchInTime;
 
     public Employee(int employeeId, String name, String department, double payRate, double hoursWorked) {
         this.employeeId = employeeId;
@@ -62,5 +63,13 @@ public class Employee {
         } else {
             return 0;
         }
+    }
+
+    public void punchIn(int time){
+        punchInTime = time;
+    }
+
+    public void punchOut(int time){
+        hoursWorked += time - punchInTime;
     }
 }
