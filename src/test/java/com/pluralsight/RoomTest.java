@@ -5,12 +5,17 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class RoomTest {
-    public void checkIn_CheckInIfDirtyAndOccupied_CantCheckIn(){
+    @Test
+    public void checkIn_CheckInMakesDirtyAndOccupied_DirtyAndOccupiedRoom(){
         //Arrange
+        Room drewRoom = new Room(2, 124);
 
         //Act
+        drewRoom.checkIn();
 
         //Assert
+        assertTrue(drewRoom.isDirty());
+        assertTrue(drewRoom.isOccupied());
     }
 
 }
